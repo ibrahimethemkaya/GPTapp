@@ -1,0 +1,85 @@
+openapi: "3.1.0"
+info:
+  title: TeklifimGelsin API
+  description: Kredi, sigorta ve finans ürünlerini arayın ve karşılaştırın.
+  version: "1.0.0"
+servers:
+  - url: https://YOUR-DOMAIN.com
+    description: Production server (bunu kendi domain'inizle değiştirin)
+paths:
+  /api/search:
+    post:
+      operationId: searchProducts
+      summary: Finans ürünlerini ara
+      description: Kullanıcının sorgusuna göre kredi, sigorta veya diğer finans ürünlerini arar.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  type: string
+                  description: Kullanıcının aradığı ürün veya sorgu metni
+              required:
+                - query
+      responses:
+        "200":
+          description: Arama sonuçları başarıyla döndü
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  query:
+                    type: string
+                  result_count:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        description:
+                          type: string
+                        rate:
+                          type: string
+                        term:
+                          type: string
+  /api/compare:
+    post:
+      operationId: compareProducts
+      summary: Finans ürünlerini karşılaştır
+      description: Belirtilen türdeki finans ürünlerini karşılaştırır ve en uygun seçeneği önerir.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_type:
+                  type: string
+                  description: "Karşılaştırılacak ürün türü (kredi, sigorta, mevduat vb.)"
+                amount:
+                  type: number
+                  description: "İşlem tutarı (TL)"
+              required:
+                - product_type
+      responses:
+        "200":
+          description: Karşılaştırma sonuçları
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  comparison:
+                    type: object
