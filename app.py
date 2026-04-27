@@ -145,8 +145,8 @@ def openapi_spec():
         },
         "servers": [
             {
-                "url": "https://YOUR-DOMAIN.com",
-                "description": "Production server (bunu kendi domain'inizle değiştirin)"
+                "url": "https://gptapp-j7bb.onrender.com",
+                "description": "Render production server"
             }
         ],
         "paths": {
