@@ -133,6 +133,24 @@ def clear_logs():
     return jsonify({"success": True, "message": "Loglar temizlendi"})
 
 
+@app.route("/privacy", methods=["GET"])
+def privacy():
+    """Gizlilik politikası sayfası."""
+    return """
+    <html><head><title>Privacy Policy - DigitalKobigpt</title></head>
+    <body style="font-family:sans-serif;max-width:800px;margin:40px auto;padding:20px;">
+    <h1>Privacy Policy</h1>
+    <p>Last updated: April 27, 2026</p>
+    <h2>Data Collection</h2>
+    <p>This GPT Action collects only the data you explicitly send through ChatGPT (such as search queries and comparison parameters). No personal identification information is collected.</p>
+    <h2>Data Usage</h2>
+    <p>Your queries are used solely to provide relevant financial product information. Data is not shared with third parties.</p>
+    <h2>Contact</h2>
+    <p>For questions, contact: ibrahimethemkaya@github</p>
+    </body></html>
+    """
+
+
 @app.route("/openapi.json", methods=["GET"])
 def openapi_spec():
     """OpenAPI schema'yı döner - GPT Action yapılandırmasında kullanılır."""
